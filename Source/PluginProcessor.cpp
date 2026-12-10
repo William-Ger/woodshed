@@ -703,7 +703,7 @@ const juce::StringArray& WoodshedProcessor::factoryGenres()
 {
     // Menu order; a genre file not listed here goes at the end.
     static const juce::StringArray genres { "Clean", "Blues", "Classic Rock", "Hard Rock & Metal", "Punk & Alt",
-                                            "Indie & Dream Pop", "Funk & Soul", "Jazz & Country", "Leads",
+                                            "Indie & Dream Pop", "Funk & Soul", "Jazz & Country", "Leads", "Dreamscapes",
                                             "Ambient & Shoegaze", "Psych & Doom", "Cinematic", "Weird", "Bass" };
     return genres;
 }

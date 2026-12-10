@@ -1138,6 +1138,85 @@ private:
     int wanderHold = 24000;
 };
 
+//==============================================================================
+// SATIN: string-ensemble chorus. Three taps 120 degrees apart, each swept by a slow LFO plus a
+// faint fast one, so the voices never line up: a choir-like sheen instead of a wobble.
+class Ensemble final : public Pedal
+{
+public:
+    bool producesStereo() const override        { return true; }
+    void processChannel (int, float*, int) override {}
+
+    void prepared() override
+    {
+        for (auto& l : lines) l.setMaxSamples ((int) (sampleRate * 0.03));
+        slow.prepare (sampleRate);
+        fast.prepare (sampleRate);
+        for (auto* s : { &depth, &shimmer, &tone, &width, &mix }) s->prepare (sampleRate, 0.05f);
+    }
+
+    void reset() override
+    {
+        for (auto& l : lines) l.clear();
+        for (auto& t : toneLp) t.s = 0.0f;
+        slow.reset();
+        fast.reset (0.37f);
+        for (auto* s : { &depth, &shimmer, &tone, &width, &mix }) s->reset();
+    }
+
+    void update() override
+    {
+        slow.setRate (knob (0), sampleRate);
+        fast.setRate (6.3f, sampleRate);
+        depth.set (knob (1));
+        shimmer.set (knob (2));
+        tone.set (dsp::onePoleCoeff (knob (3), sampleRate));
+        width.set (knob (4));
+        mix.set (knob (5));
+    }
+
+    void processStereo (float* left, float* right, int n) override
+    {
+        const float ms = (float) sampleRate * 0.001f;
+        constexpr float centre = 8.5f, third = 1.0f / 3.0f, voiceNorm = 0.5773503f;
+
+        for (int i = 0; i < n; ++i)
+        {
+            const float inL = left[i], inR = right[i];
+            lines[0].push (inL);
+            lines[1].push (inR);
+
+            const float ps = slow.advance(), pf = fast.advance();
+            const float d = depth.next() * 3.6f, f = shimmer.next() * 0.32f;
+            const float tc = tone.next(), w = width.next(), m = mix.next();
+            const float offset = w * (1.0f / 6.0f);
+
+            float wetL = 0.0f, wetR = 0.0f;
+            for (int v = 0; v < 3; ++v)
+            {
+                const float vp = (float) v * third;
+                const float dl = centre + d * sinTurns (ps + vp) + f * sinTurns (pf + vp);
+                const float dr = centre + d * sinTurns (ps + vp + offset) + f * sinTurns (pf + vp + offset);
+                wetL += lines[0].read (juce::jmax (2.0f, dl * ms));
+                wetR += lines[1].read (juce::jmax (2.0f, dr * ms));
+            }
+
+            wetL = toneLp[0].process (wetL * voiceNorm, tc);
+            wetR = toneLp[1].process (wetR * voiceNorm, tc);
+
+            const float makeup = blendMakeup (m, 0.6f);
+            left[i]  = makeup * ((1.0f - m) * inL + m * wetL);
+            right[i] = makeup * ((1.0f - m) * inR + m * wetR);
+        }
+    }
+
+private:
+    std::array<dsp::DelayBuffer, 2> lines;
+    std::array<OnePoleLp, 2> toneLp;
+    Lfo slow, fast;
+    Smooth depth, shimmer, tone, width, mix;
+};
+
 } // namespace
 
 void registerModulationPedals (Registry& r)
@@ -1250,6 +1329,16 @@ void registerModulationPedals (Registry& r)
                        knob ("rate", "Rate", 0.2f, 3.0f, 0.7f, "Hz", 0.6f),
                        knob ("age", "Age", 0.0f, 1.0f, 0.3f, "%"),
                        knob ("mix", "Mix", 0.0f, 1.0f, 1.0f, "%") } });
+
+    r.add<Ensemble> ({ "mod.ensemble", "SATIN", "ensemble chorus", "Modulation",
+                       "Three-voice string-ensemble shimmer: a soft, choir-like sheen that never wobbles",
+                       juce::Colour (0xffeadcc2), juce::Colour (0xff3c2f22),
+                       { knob ("rate", "Rate", 0.1f, 2.0f, 0.55f, "Hz", 0.6f),
+                         knob ("depth", "Depth", 0.0f, 1.0f, 0.6f, "%"),
+                         knob ("shimmer", "Shimmer", 0.0f, 1.0f, 0.35f, "%"),
+                         knob ("tone", "Tone", 1500.0f, 12000.0f, 6500.0f, "Hz", 0.5f),
+                         knob ("width", "Width", 0.0f, 1.0f, 0.9f, "%"),
+                         knob ("mix", "Mix", 0.0f, 1.0f, 0.6f, "%") } });
 }
 
 } // namespace woodshed

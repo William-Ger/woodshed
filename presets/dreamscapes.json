@@ -1,0 +1,1089 @@
+{
+  "genre": "Dreamscapes",
+  "presets": [
+    {
+      "name": "First Light",
+      "description": "The flagship. Every note rings clear, then its echoes soften one by one and swell into a warm, faintly shimmering dawn. Stomp 1 for slow violin swells.",
+      "amp": {
+        "type": "amp.bandstand",
+        "knobs": {
+          "channel": "Normal",
+          "volume": 0.38,
+          "treble": 0.5,
+          "bass": 0.5,
+          "cut": 0.45,
+          "master": 0.6
+        }
+      },
+      "cab": {
+        "type": "cab.hangar",
+        "knobs": {
+          "cabinet": "2x12 Open",
+          "mic": "Ribbon",
+          "position": 0.35,
+          "distance": 0.35,
+          "highcut": 10000,
+          "level": 4.1
+        }
+      },
+      "board": [
+        {
+          "type": "dyn.swell",
+          "spot": 0,
+          "on": false,
+          "knobs": {
+            "rise": 650,
+            "curve": "Bloom",
+            "sense": -52,
+            "level": 3
+          }
+        },
+        {
+          "type": "dyn.compressor",
+          "spot": 1,
+          "on": true,
+          "knobs": {
+            "sustain": 0.4,
+            "attack": 22,
+            "level": 0,
+            "blend": 0.65
+          }
+        },
+        {
+          "type": "mod.ensemble",
+          "spot": 3,
+          "on": true,
+          "knobs": {
+            "rate": 0.42,
+            "depth": 0.5,
+            "shimmer": 0.3,
+            "tone": 7000,
+            "width": 0.9,
+            "mix": 0.42
+          }
+        },
+        {
+          "type": "reverb.bloom",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 11000,
+            "bloom": 0.75,
+            "time": 460,
+            "echoes": 0.5,
+            "shimmer": 0.32,
+            "drift": 0.55,
+            "tone": 0.5,
+            "mix": 0.46
+          }
+        }
+      ]
+    },
+    {
+      "name": "Paper Lanterns",
+      "description": "Music-box sparkle: a quiet octave above every note, ensemble sheen and echoes that drift up into the rafters.",
+      "amp": {
+        "type": "amp.head",
+        "knobs": {
+          "voice": "American Clean",
+          "gain": 0.28,
+          "bass": 0.45,
+          "mid": 0.45,
+          "treble": 0.6,
+          "presence": 0.35,
+          "master": 0.55
+        }
+      },
+      "cab": {
+        "type": "cab.speaker",
+        "knobs": {
+          "cabinet": "1x12 Open",
+          "mic": 0.35,
+          "highcut": 9500,
+          "room": 0.2,
+          "level": 5.8
+        }
+      },
+      "board": [
+        {
+          "type": "dyn.compressor",
+          "spot": 0,
+          "on": true,
+          "knobs": {
+            "sustain": 0.5,
+            "attack": 10,
+            "level": 0,
+            "blend": 0.8
+          }
+        },
+        {
+          "type": "pitch.harmony",
+          "spot": 2,
+          "on": true,
+          "knobs": {
+            "voice1": "+Oct",
+            "level1": 0.32,
+            "voice2": "Off",
+            "spread": 0.7,
+            "dry": 1,
+            "tone": 7000
+          }
+        },
+        {
+          "type": "mod.ensemble",
+          "spot": 4,
+          "on": true,
+          "knobs": {
+            "rate": 0.6,
+            "depth": 0.45,
+            "shimmer": 0.4,
+            "tone": 8000,
+            "mix": 0.4
+          }
+        },
+        {
+          "type": "reverb.bloom",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 7000,
+            "bloom": 0.5,
+            "time": 330,
+            "echoes": 0.45,
+            "shimmer": 0.25,
+            "drift": 0.4,
+            "tone": 0.6,
+            "mix": 0.42
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cotton Clouds",
+      "description": "No attack at all: notes fade in from nothing and bloom into a soft, endless cloud. Hold chords and let them breathe.",
+      "amp": {
+        "type": "amp.bandstand",
+        "knobs": {
+          "channel": "Normal",
+          "volume": 0.43,
+          "treble": 0.5,
+          "bass": 0.5,
+          "cut": 0.45,
+          "master": 0.6
+        }
+      },
+      "cab": {
+        "type": "cab.hangar",
+        "knobs": {
+          "cabinet": "2x12 Open",
+          "mic": "Ribbon",
+          "position": 0.35,
+          "distance": 0.35,
+          "highcut": 10000,
+          "level": 5.2
+        }
+      },
+      "board": [
+        {
+          "type": "dyn.swell",
+          "spot": 0,
+          "on": true,
+          "knobs": {
+            "rise": 600,
+            "curve": "Bloom",
+            "sense": -52,
+            "level": 6
+          }
+        },
+        {
+          "type": "dyn.compressor",
+          "spot": 1,
+          "on": true,
+          "knobs": {
+            "sustain": 0.3,
+            "attack": 30,
+            "level": 6,
+            "blend": 0.6
+          }
+        },
+        {
+          "type": "mod.ensemble",
+          "spot": 3,
+          "on": true,
+          "knobs": {
+            "rate": 0.35,
+            "depth": 0.6,
+            "shimmer": 0.25,
+            "mix": 0.5
+          }
+        },
+        {
+          "type": "reverb.bloom",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 16000,
+            "bloom": 1.0,
+            "time": 560,
+            "echoes": 0.35,
+            "shimmer": 0.3,
+            "drift": 0.6,
+            "tone": 0.45,
+            "mix": 0.55
+          }
+        }
+      ]
+    },
+    {
+      "name": "Weightless",
+      "description": "A vast, slow cloud with a faint octave glow that rises, hangs and drifts away. Play one note, wait, play another.",
+      "amp": {
+        "type": "amp.head",
+        "knobs": {
+          "voice": "American Clean",
+          "gain": 0.3,
+          "bass": 0.45,
+          "mid": 0.45,
+          "treble": 0.5,
+          "presence": 0.35,
+          "master": 0.55
+        }
+      },
+      "cab": {
+        "type": "cab.hangar",
+        "knobs": {
+          "cabinet": "2x12 Open",
+          "mic": "Ribbon",
+          "position": 0.35,
+          "distance": 0.35,
+          "highcut": 10000,
+          "level": 6
+        }
+      },
+      "board": [
+        {
+          "type": "dyn.swell",
+          "spot": 0,
+          "on": true,
+          "knobs": {
+            "rise": 500,
+            "curve": "Smooth",
+            "sense": -52,
+            "level": 6
+          }
+        },
+        {
+          "type": "mod.ensemble",
+          "spot": 3,
+          "on": true,
+          "knobs": {
+            "rate": 0.3,
+            "depth": 0.55,
+            "shimmer": 0.2,
+            "mix": 0.4
+          }
+        },
+        {
+          "type": "reverb.bloom",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 30000,
+            "bloom": 0.9,
+            "time": 700,
+            "echoes": 0.3,
+            "shimmer": 0.28,
+            "drift": 0.7,
+            "tone": 0.4,
+            "mix": 0.58
+          }
+        }
+      ]
+    },
+    {
+      "name": "Moonlit Strings",
+      "description": "Eight sympathetic strings tuned to E major 7 hum along behind you, wrapped in a gentle bloom. Change the Key to match the song.",
+      "amp": {
+        "type": "amp.bandstand",
+        "knobs": {
+          "channel": "Normal",
+          "volume": 0.38,
+          "treble": 0.5,
+          "bass": 0.5,
+          "cut": 0.45,
+          "master": 0.6
+        }
+      },
+      "cab": {
+        "type": "cab.hangar",
+        "knobs": {
+          "cabinet": "2x12 Open",
+          "mic": "Ribbon",
+          "position": 0.35,
+          "distance": 0.35,
+          "highcut": 10000,
+          "level": 2.3
+        }
+      },
+      "board": [
+        {
+          "type": "dyn.compressor",
+          "spot": 0,
+          "on": true,
+          "knobs": {
+            "sustain": 0.45,
+            "attack": 18,
+            "blend": 0.7
+          }
+        },
+        {
+          "type": "weird.strings",
+          "spot": 2,
+          "on": true,
+          "knobs": {
+            "key": "E",
+            "chord": "Maj7",
+            "decay": 5000,
+            "bright": 0.45,
+            "mix": 0.3,
+            "width": 0.8,
+            "range": "Mid"
+          }
+        },
+        {
+          "type": "reverb.bloom",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 9000,
+            "bloom": 0.7,
+            "time": 480,
+            "echoes": 0.35,
+            "shimmer": 0.2,
+            "drift": 0.5,
+            "tone": 0.45,
+            "mix": 0.42
+          }
+        }
+      ]
+    },
+    {
+      "name": "Faded Polaroid",
+      "description": "Warm, slightly worn memory: gentle tape wow, a soft dark echo and a plate that glows like late-afternoon light.",
+      "amp": {
+        "type": "amp.roadhouse",
+        "knobs": {
+          "channel": "Normal",
+          "volume": 0.32,
+          "tone": 0.45
+        }
+      },
+      "cab": {
+        "type": "cab.speaker",
+        "knobs": {
+          "cabinet": "1x12 Open",
+          "mic": 0.35,
+          "highcut": 7500,
+          "room": 0.2,
+          "level": 4.1
+        }
+      },
+      "board": [
+        {
+          "type": "dyn.compressor",
+          "spot": 0,
+          "on": true,
+          "knobs": {
+            "sustain": 0.45,
+            "attack": 15,
+            "blend": 0.7
+          }
+        },
+        {
+          "type": "mod.warble",
+          "spot": 3,
+          "on": true,
+          "knobs": {
+            "wow": 0.35,
+            "flutter": 0.12,
+            "rate": 0.55,
+            "age": 0.45,
+            "mix": 1
+          }
+        },
+        {
+          "type": "delay.tape",
+          "spot": 6,
+          "on": true,
+          "knobs": {
+            "time": 420,
+            "repeats": 0.4,
+            "mix": 0.28,
+            "wow": 0.35,
+            "drive": 0.25,
+            "age": 0.55,
+            "heads": "Long"
+          }
+        },
+        {
+          "type": "reverb.plate",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 3200,
+            "predelay": 20,
+            "damp": 5500,
+            "mod": 0.35,
+            "lowcut": 180,
+            "mix": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Slow Motion Snow",
+      "description": "Each note you pick freezes into a soft, shimmering drone that falls behind your playing like snow.",
+      "amp": {
+        "type": "amp.head",
+        "knobs": {
+          "voice": "American Clean",
+          "gain": 0.28,
+          "bass": 0.45,
+          "mid": 0.45,
+          "treble": 0.55,
+          "presence": 0.35,
+          "master": 0.55
+        }
+      },
+      "cab": {
+        "type": "cab.hangar",
+        "knobs": {
+          "cabinet": "2x12 Open",
+          "mic": "Ribbon",
+          "position": 0.35,
+          "distance": 0.35,
+          "highcut": 10000,
+          "level": 4.6
+        }
+      },
+      "board": [
+        {
+          "type": "glitch.cryotron",
+          "spot": 3,
+          "on": true,
+          "knobs": {
+            "mode": "Picked",
+            "sustain": 9000,
+            "swell": 900,
+            "drone": 0.35,
+            "shimmer": 0.4,
+            "width": 0.8,
+            "tone": 4500,
+            "dry": 1
+          }
+        },
+        {
+          "type": "reverb.bloom",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 12000,
+            "bloom": 0.8,
+            "time": 520,
+            "echoes": 0.25,
+            "shimmer": 0.2,
+            "drift": 0.5,
+            "tone": 0.4,
+            "mix": 0.42
+          }
+        }
+      ]
+    },
+    {
+      "name": "Glass Garden",
+      "description": "Bright, bell-like clean with a quiet fifth and octave above, dotted echoes and a wide hall. Arpeggios sparkle.",
+      "amp": {
+        "type": "amp.head",
+        "knobs": {
+          "voice": "American Clean",
+          "gain": 0.28,
+          "bass": 0.45,
+          "mid": 0.45,
+          "treble": 0.62,
+          "presence": 0.45,
+          "master": 0.55
+        }
+      },
+      "cab": {
+        "type": "cab.speaker",
+        "knobs": {
+          "cabinet": "1x12 Open",
+          "mic": 0.35,
+          "highcut": 9500,
+          "room": 0.2,
+          "level": 5.8
+        }
+      },
+      "board": [
+        {
+          "type": "dyn.compressor",
+          "spot": 0,
+          "on": true,
+          "knobs": {
+            "sustain": 0.5,
+            "attack": 8,
+            "blend": 0.8
+          }
+        },
+        {
+          "type": "pitch.harmony",
+          "spot": 2,
+          "on": true,
+          "knobs": {
+            "voice1": "+5th",
+            "level1": 0.18,
+            "voice2": "+Oct",
+            "level2": 0.22,
+            "spread": 0.8,
+            "dry": 1,
+            "tone": 8000
+          }
+        },
+        {
+          "type": "mod.chorus",
+          "spot": 4,
+          "on": true,
+          "knobs": {
+            "rate": 0.4,
+            "depth": 0.35,
+            "mix": 0.35
+          }
+        },
+        {
+          "type": "delay.digital",
+          "spot": 6,
+          "on": true,
+          "knobs": {
+            "time": 520,
+            "repeats": 0.4,
+            "mix": 0.26,
+            "division": "1/8 dot",
+            "tone": 6500
+          }
+        },
+        {
+          "type": "reverb.hall",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 5000,
+            "size": 0.8,
+            "predelay": 30,
+            "damp": 0.45,
+            "mod": 0.45,
+            "lowcut": 160,
+            "mix": 0.35
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ocean Lullaby",
+      "description": "The whole sound rocks slowly from side to side like a boat at anchor, with seasick-soft echoes and a bloom tail.",
+      "amp": {
+        "type": "amp.bandstand",
+        "knobs": {
+          "channel": "Normal",
+          "volume": 0.38,
+          "treble": 0.5,
+          "bass": 0.5,
+          "cut": 0.45,
+          "master": 0.6
+        }
+      },
+      "cab": {
+        "type": "cab.hangar",
+        "knobs": {
+          "cabinet": "2x12 Open",
+          "mic": "Ribbon",
+          "position": 0.35,
+          "distance": 0.35,
+          "highcut": 10000,
+          "level": 4.8
+        }
+      },
+      "board": [
+        {
+          "type": "mod.ensemble",
+          "spot": 3,
+          "on": true,
+          "knobs": {
+            "rate": 0.5,
+            "depth": 0.5,
+            "shimmer": 0.3,
+            "mix": 0.4
+          }
+        },
+        {
+          "type": "mod.autopan",
+          "spot": 4,
+          "on": true,
+          "knobs": {
+            "rate": 0.12,
+            "depth": 0.55,
+            "wave": "Sine"
+          }
+        },
+        {
+          "type": "delay.modulated",
+          "spot": 6,
+          "on": true,
+          "knobs": {
+            "time": 480,
+            "repeats": 0.42,
+            "mix": 0.3,
+            "rate": 0.35,
+            "depth": 0.45,
+            "tone": 3800
+          }
+        },
+        {
+          "type": "reverb.bloom",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 10000,
+            "bloom": 0.7,
+            "time": 600,
+            "echoes": 0.2,
+            "shimmer": 0.25,
+            "drift": 0.6,
+            "tone": 0.42,
+            "mix": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Halo Over Water",
+      "description": "Slow harmonic tremolo rolling under a fifth-up shimmer. Hymn-like on held chords.",
+      "amp": {
+        "type": "amp.head",
+        "knobs": {
+          "voice": "American Clean",
+          "gain": 0.25,
+          "bass": 0.45,
+          "mid": 0.45,
+          "treble": 0.55,
+          "presence": 0.35,
+          "master": 0.55
+        }
+      },
+      "cab": {
+        "type": "cab.hangar",
+        "knobs": {
+          "cabinet": "2x12 Open",
+          "mic": "Ribbon",
+          "position": 0.35,
+          "distance": 0.35,
+          "highcut": 10000,
+          "level": 3.2
+        }
+      },
+      "board": [
+        {
+          "type": "mod.harmtrem",
+          "spot": 3,
+          "on": true,
+          "knobs": {
+            "rate": 1.6,
+            "depth": 0.45,
+            "split": 700,
+            "level": 0
+          }
+        },
+        {
+          "type": "pitch.doubler",
+          "spot": 4,
+          "on": true,
+          "knobs": {
+            "detune": 7,
+            "delay": 14,
+            "width": 1,
+            "mix": 0.4
+          }
+        },
+        {
+          "type": "reverb.shimmer",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 11000,
+            "shimmer": 0.4,
+            "interval": "Fifth",
+            "tone": 0.45,
+            "mod": 0.5,
+            "predelay": 60,
+            "mix": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Soft Focus",
+      "description": "A breath of glowing grit under the clean tone, ensemble sheen and a hazy bloom. Dream pop through gauze.",
+      "amp": {
+        "type": "amp.bandstand",
+        "knobs": {
+          "channel": "Normal",
+          "volume": 0.42,
+          "treble": 0.5,
+          "bass": 0.5,
+          "cut": 0.45,
+          "master": 0.6
+        }
+      },
+      "cab": {
+        "type": "cab.hangar",
+        "knobs": {
+          "cabinet": "2x12 Open",
+          "mic": "Ribbon",
+          "position": 0.35,
+          "distance": 0.35,
+          "highcut": 10000,
+          "level": 3.8
+        }
+      },
+      "board": [
+        {
+          "type": "drive.blend",
+          "spot": 1,
+          "on": true,
+          "knobs": {
+            "gain": 0.3,
+            "treble": 0.4,
+            "level": 0,
+            "blend": 0.6
+          }
+        },
+        {
+          "type": "mod.ensemble",
+          "spot": 3,
+          "on": true,
+          "knobs": {
+            "rate": 0.55,
+            "depth": 0.65,
+            "shimmer": 0.4,
+            "mix": 0.5
+          }
+        },
+        {
+          "type": "reverb.bloom",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 8000,
+            "bloom": 0.65,
+            "time": 380,
+            "echoes": 0.45,
+            "shimmer": 0.15,
+            "drift": 0.6,
+            "tone": 0.35,
+            "mix": 0.45
+          }
+        }
+      ]
+    },
+    {
+      "name": "Starlit Harp",
+      "description": "Clear, rhythmic ping-pong echoes with a lightly blooming tail. Picked arpeggios turn into a harp.",
+      "amp": {
+        "type": "amp.head",
+        "knobs": {
+          "voice": "American Clean",
+          "gain": 0.28,
+          "bass": 0.45,
+          "mid": 0.45,
+          "treble": 0.6,
+          "presence": 0.35,
+          "master": 0.55
+        }
+      },
+      "cab": {
+        "type": "cab.speaker",
+        "knobs": {
+          "cabinet": "1x12 Open",
+          "mic": 0.35,
+          "highcut": 9500,
+          "room": 0.2,
+          "level": 6
+        }
+      },
+      "board": [
+        {
+          "type": "dyn.compressor",
+          "spot": 0,
+          "on": true,
+          "knobs": {
+            "sustain": 0.55,
+            "attack": 6,
+            "blend": 0.8
+          }
+        },
+        {
+          "type": "mod.chorus",
+          "spot": 3,
+          "on": true,
+          "knobs": {
+            "rate": 0.35,
+            "depth": 0.3,
+            "mix": 0.3
+          }
+        },
+        {
+          "type": "delay.pingpong",
+          "spot": 6,
+          "on": true,
+          "knobs": {
+            "time": 375,
+            "repeats": 0.45,
+            "mix": 0.32,
+            "tone": 6000,
+            "width": 1
+          }
+        },
+        {
+          "type": "reverb.bloom",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 6000,
+            "bloom": 0.35,
+            "time": 250,
+            "echoes": 0.0,
+            "shimmer": 0.2,
+            "drift": 0.4,
+            "tone": 0.55,
+            "mix": 0.35
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sunbeam Through Dust",
+      "description": "Dark and warm, with the treble rolled off like an old photograph, a touch of wow and a slow golden bloom.",
+      "amp": {
+        "type": "amp.bandstand",
+        "knobs": {
+          "channel": "Normal",
+          "volume": 0.38,
+          "treble": 0.42,
+          "bass": 0.5,
+          "cut": 0.45,
+          "master": 0.6
+        }
+      },
+      "cab": {
+        "type": "cab.hangar",
+        "knobs": {
+          "cabinet": "2x12 Open",
+          "mic": "Ribbon",
+          "position": 0.35,
+          "distance": 0.35,
+          "highcut": 7000,
+          "level": 1.6
+        }
+      },
+      "board": [
+        {
+          "type": "eq.tilt",
+          "spot": 1,
+          "on": true,
+          "knobs": {
+            "tilt": -2.5,
+            "lowCut": 90,
+            "highCut": 9000,
+            "level": 1
+          }
+        },
+        {
+          "type": "mod.warble",
+          "spot": 3,
+          "on": true,
+          "knobs": {
+            "wow": 0.2,
+            "flutter": 0.08,
+            "rate": 0.45,
+            "age": 0.3,
+            "mix": 1
+          }
+        },
+        {
+          "type": "mod.ensemble",
+          "spot": 4,
+          "on": true,
+          "knobs": {
+            "rate": 0.38,
+            "depth": 0.45,
+            "shimmer": 0.2,
+            "mix": 0.35
+          }
+        },
+        {
+          "type": "reverb.bloom",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 12000,
+            "bloom": 0.8,
+            "time": 520,
+            "echoes": 0.4,
+            "shimmer": 0.15,
+            "drift": 0.5,
+            "tone": 0.25,
+            "mix": 0.45
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sleepwalker Waltz",
+      "description": "Woozy, gentle vibrato, soft tape repeats and a dark hall. Slow three-four ballads.",
+      "amp": {
+        "type": "amp.roadhouse",
+        "knobs": {
+          "channel": "Normal",
+          "volume": 0.3,
+          "tone": 0.5
+        }
+      },
+      "cab": {
+        "type": "cab.hangar",
+        "knobs": {
+          "cabinet": "2x12 Open",
+          "mic": "Ribbon",
+          "position": 0.35,
+          "distance": 0.35,
+          "highcut": 10000,
+          "level": 3.9
+        }
+      },
+      "board": [
+        {
+          "type": "mod.vibrato",
+          "spot": 3,
+          "on": true,
+          "knobs": {
+            "rate": 1.4,
+            "depth": 0.22,
+            "wave": "Sine"
+          }
+        },
+        {
+          "type": "delay.tape",
+          "spot": 6,
+          "on": true,
+          "knobs": {
+            "time": 520,
+            "repeats": 0.35,
+            "mix": 0.25,
+            "wow": 0.4,
+            "drive": 0.2,
+            "age": 0.5,
+            "heads": "Long"
+          }
+        },
+        {
+          "type": "reverb.hall",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 4500,
+            "size": 0.75,
+            "predelay": 25,
+            "damp": 0.6,
+            "mod": 0.4,
+            "lowcut": 150,
+            "mix": 0.32
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wishing Star",
+      "description": "Singing, softly overdriven lead that leaves a trail of dissolving echoes and stardust. Bends hang in the air.",
+      "amp": {
+        "type": "amp.limousine",
+        "knobs": {
+          "voicing": "Pre",
+          "volume": 0.4,
+          "drive": 0.45,
+          "od": 0.5,
+          "bass": 0.45,
+          "mid": 0.6,
+          "treble": 0.45,
+          "master": 0.45
+        }
+      },
+      "cab": {
+        "type": "cab.sidecar",
+        "knobs": {
+          "cabinet": "2x12 Open",
+          "mica": "Dynamic",
+          "micb": "Ribbon",
+          "blend": 0.5,
+          "highcut": 8000,
+          "level": 5.3
+        }
+      },
+      "board": [
+        {
+          "type": "dyn.compressor",
+          "spot": 0,
+          "on": true,
+          "knobs": {
+            "sustain": 0.5,
+            "attack": 20,
+            "blend": 0.7
+          }
+        },
+        {
+          "type": "mod.ensemble",
+          "spot": 3,
+          "on": true,
+          "knobs": {
+            "rate": 0.45,
+            "depth": 0.4,
+            "shimmer": 0.2,
+            "mix": 0.3
+          }
+        },
+        {
+          "type": "delay.analog",
+          "spot": 6,
+          "on": true,
+          "knobs": {
+            "time": 480,
+            "repeats": 0.4,
+            "mix": 0.25
+          }
+        },
+        {
+          "type": "reverb.bloom",
+          "spot": 8,
+          "on": true,
+          "knobs": {
+            "decay": 9000,
+            "bloom": 0.7,
+            "time": 640,
+            "echoes": 0.3,
+            "shimmer": 0.35,
+            "drift": 0.45,
+            "tone": 0.45,
+            "mix": 0.38
+          }
+        }
+      ]
+    }
+  ]
+}

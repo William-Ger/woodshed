@@ -755,6 +755,143 @@ private:
 };
 
 //==============================================================================
+// GOSSAMER: bloom reverb. Echoes recirculate through long, drifting allpass diffusers, so each
+// repeat is softer-edged than the last until it dissolves into a slow-swelling, shimmering cloud.
+class BloomReverb final : public Pedal
+{
+public:
+    bool producesStereo() const override                    { return true; }
+    void processChannel (int, float*, int) override {}
+
+    void prepared() override
+    {
+        const float sr48 = (float) (sampleRate / 48000.0);
+        input.prepare (sampleRate, 10.0f, { 211, 163, 487, 383 }, 0.7f, 0.6f, 2);
+        fdn.prepare ({ 2341, 2917, 3449, 3989, 4561, 5113, 5669, 6311 }, sampleRate, 1.0f, 30.0f, 0.21f, 0.6f);
+
+        const int bloomLengths[] { 1031, 1693, 2399, 3203 };
+        for (size_t i = 0; i < bloomAp.size(); ++i)
+        {
+            bloomBase[i] = (float) bloomLengths[i] * sr48;
+            bloomAp[i].setup ((int) (bloomBase[i] * 2.1f + 64.0f * sr48), 0.5f);
+            bloomLfo[i].setRate (0.11f + 0.07f * (float) i, sampleRate);
+        }
+
+        const int innerLengths[] { 263, 349, 431, 541 };
+        for (size_t i = 0; i < inner.size(); ++i) inner[i].setup (scaled (innerLengths[i], sampleRate), 0.5f);
+
+        const int windows[] { 2311, 2053, 2477, 1999 };
+        for (size_t i = 0; i < shifters.size(); ++i)
+        {
+            shifters[i].setup (scaled (windows[i], sampleRate));
+            shifters[i].highPass.setup (240.0f, 0.6f, sampleRate);
+            shifters[i].lowPass.setup (9000.0f, 0.6f, sampleRate);
+        }
+
+        echoLine.setMaxSamples ((int) msToSamples (1000.0f + 40.0f + 20.0f, sampleRate));
+        echoWow.setRate (0.31f, sampleRate);
+        haas = msToSamples (23.0f, sampleRate);
+
+        for (auto* g : { &bloomScale, &bloomGain, &echoTime, &echoFb, &echoOut, &shimmer, &wowDepth, &apDepth })
+            g->setTime (0.25f, sampleRate);
+        echoTime.setTime (0.4f, sampleRate);
+        out.prepare (sampleRate);
+    }
+
+    void reset() override
+    {
+        input.reset(); fdn.reset(); out.reset(); echoLine.clear(); echoTone.reset(); echoHp.reset();
+        for (auto& a : bloomAp) a.clear();
+        for (auto& a : inner) a.clear();
+        for (size_t i = 0; i < shifters.size(); ++i) { shifters[i].clear(); shifters[i].phase = 0.25f * (float) i; }
+        for (size_t i = 0; i < bloomLfo.size(); ++i) bloomLfo[i].setPhase (1.3f * (float) i);
+        echoWow.setPhase (0.0f);
+        for (auto* g : { &bloomScale, &bloomGain, &echoTime, &echoFb, &echoOut, &shimmer, &wowDepth, &apDepth })
+            g->reset();
+        lastEcho = 0.0f;
+    }
+
+    void update() override
+    {
+        const float sr48 = (float) (sampleRate / 48000.0);
+        const float rt = knob (0) * 0.001f;
+        const float bloom = knob (1), echoes = knob (3), drift = knob (5), tone = knob (6);
+
+        bloomScale.set (0.3f + 1.7f * bloom);
+        bloomGain.set (0.3f + 0.45f * bloom);
+        echoTime.set (msToSamples (knob (2), sampleRate));
+        echoFb.set (echoes);
+        echoOut.set (0.75f * std::sqrt (echoes / 0.85f));
+        shimmer.set (knob (4));
+
+        wowDepth.set (drift * msToSamples (2.2f, sampleRate));
+        apDepth.set (drift * 22.0f * sr48);
+        fdn.depth.set (drift * 26.0f * sr48);
+
+        fdn.scale.set (1.0f);
+        fdn.setDecay (1.0f / rt, 1.0f / (rt * (0.08f + 0.85f * tone)));
+        echoTone.setCutoff (1400.0f * std::pow (9.0f, tone), sampleRate);
+        echoHp.setCutoff (140.0f, sampleRate);
+        input.set (0.0f, 110.0f, sampleRate);
+        out.set (knob (7), 0.42f);
+    }
+
+    void processStereo (float* left, float* right, int n) override
+    {
+        for (int i = 0; i < n; ++i)
+        {
+            const float bs = bloomScale.next(), bg = bloomGain.next(), ad = apDepth.next();
+            const float fb = echoFb.next(), eo = echoOut.next(), sh = shimmer.next();
+            const float t = echoTime.next() + wowDepth.next() * (1.0f + echoWow.next());
+
+            // Echo loop: everything that goes round is diffused again, so repeats blur into the cloud.
+            float v = input.process (0.5f * (left[i] + right[i])) + fb * lastEcho;
+            for (size_t k = 0; k < bloomAp.size(); ++k)
+            {
+                bloomAp[k].g = bg;
+                v = bloomAp[k].process (v, bloomBase[k] * bs + ad * (1.0f + bloomLfo[k].next()));
+            }
+
+            echoLine.push (softLimit (echoTone.process (echoHp.process (v))));
+            const float eL = echoLine.read (juce::jmax (2.0f, t));
+            const float eR = echoLine.read (juce::jmax (2.0f, t + haas));
+            lastEcho = eL;
+
+            float wl, wr;
+            fdn.process (0.8f * v, wl, wr, [this, sh] (auto& z)
+            {
+                for (size_t k = 0; k < shifters.size(); ++k)
+                {
+                    float& s = z[2 * k];
+                    auto& p = shifters[k];
+                    const float shifted = p.lowPass.process (p.highPass.process (p.process (s)).high).low;
+                    s = std::sqrt (1.0f - sh) * s + 1.2f * std::sqrt (sh) * shifted;
+                    z[2 * k + 1] = inner[k].process (z[2 * k + 1]);
+                }
+            });
+
+            out.mix (left[i], right[i], wl + eo * eL, wr + eo * eR);
+        }
+    }
+
+private:
+    ReverbInput input;
+    Fdn8 fdn;
+    std::array<ModAllpass, 4> bloomAp;
+    std::array<float, 4> bloomBase {};
+    std::array<Lfo, 4> bloomLfo;
+    std::array<Allpass, 4> inner;
+    std::array<GrainShifter, 4> shifters;
+    dsp::DelayBuffer echoLine;
+    OnePoleLP echoTone;
+    OnePoleHP echoHp;
+    Lfo echoWow;
+    Glide bloomScale, bloomGain, echoTime, echoFb, echoOut, shimmer, wowDepth, apDepth;
+    WetDry out;
+    float haas = 1000.0f, lastEcho = 0.0f;
+};
+
+//==============================================================================
 // NEON: gated reverb. A dense, bright burst that slams shut when the hold time runs out.
 class GatedReverb final : public Pedal
 {
@@ -901,6 +1038,18 @@ void registerReverbPedals (Registry& r)
                             knob ("threshold", "Threshold", -60.0f, -15.0f, -40.0f, "dB"),
                             choice ("shape", "Shape", { "Gate", "Swell" }, 0),
                             knob ("tone", "Damp", 0.0f, 1.0f, 0.3f, "%"),
+                            knob ("mix", "Mix", 0.0f, 1.0f, 0.4f, "%") } });
+
+    r.add<BloomReverb> ({ "reverb.bloom", "GOSSAMER", "bloom reverb", "Reverb",
+                          "Echoes that soften on every pass and melt into a slow-swelling, shimmering cloud",
+                          juce::Colour (0xfff0cdc4), juce::Colour (0xff4a2a3a),
+                          { knob ("decay", "Decay", 1500.0f, 30000.0f, 9000.0f, "ms", 0.4f),
+                            knob ("bloom", "Bloom", 0.0f, 1.0f, 0.6f, "%"),
+                            knob ("time", "Echo", 80.0f, 1000.0f, 420.0f, "ms", 0.6f),
+                            knob ("echoes", "Repeats", 0.0f, 0.85f, 0.4f, "%"),
+                            knob ("shimmer", "Shimmer", 0.0f, 1.0f, 0.3f, "%"),
+                            knob ("drift", "Drift", 0.0f, 1.0f, 0.5f, "%"),
+                            knob ("tone", "Tone", 0.0f, 1.0f, 0.45f, "%"),
                             knob ("mix", "Mix", 0.0f, 1.0f, 0.4f, "%") } });
 }
 
